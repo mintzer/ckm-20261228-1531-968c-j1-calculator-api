@@ -70,3 +70,7 @@ def reciprocal(a: float) -> float:
         ZeroDivisionError: If a is zero.
     """
     return 1 / a
+
+
+def double(a: float) -> float:
+    return a * 2
