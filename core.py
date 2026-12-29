@@ -78,4 +78,5 @@ def double(a: float) -> float:
 
 
 def triple(a: float) -> float:
+    """Return three times a, that is a multiplied by 3."""
     return a * 3
