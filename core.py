@@ -64,4 +64,9 @@ def sqrt(a: float) -> float:
 
 
 def reciprocal(a: float) -> float:
+    """Return the reciprocal of a, that is 1 divided by a.
+
+    Raises:
+        ZeroDivisionError: If a is zero.
+    """
     return 1 / a
