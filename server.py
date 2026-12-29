@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
-from core import add, divide, multiply, subtract
+from core import add, divide, modulo, multiply, power, sqrt, subtract
 
 # --- Database Setup ---
 
@@ -65,6 +65,12 @@ class CalculationRequest(BaseModel):
     b: float
 
 
+class SqrtRequest(BaseModel):
+    """Request body for the square root endpoint."""
+
+    a: float
+
+
 class ResultResponse(BaseModel):
     """Response body for calculation endpoints."""
 
@@ -117,6 +123,33 @@ def api_divide(req: CalculationRequest) -> ResultResponse:
     """Divide a by b."""
     try:
         return ResultResponse(result=divide(req.a, req.b))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@app.post("/power", response_model=ResultResponse)
+def api_power(req: CalculationRequest) -> ResultResponse:
+    """Raise a to the power of b."""
+    try:
+        return ResultResponse(result=power(req.a, req.b))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@app.post("/modulo", response_model=ResultResponse)
+def api_modulo(req: CalculationRequest) -> ResultResponse:
+    """Return the remainder of a divided by b."""
+    try:
+        return ResultResponse(result=modulo(req.a, req.b))
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@app.post("/sqrt", response_model=ResultResponse)
+def api_sqrt(req: SqrtRequest) -> ResultResponse:
+    """Return the square root of a."""
+    try:
+        return ResultResponse(result=sqrt(req.a))
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
 
