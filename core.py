@@ -73,4 +73,5 @@ def reciprocal(a: float) -> float:
 
 
 def double(a: float) -> float:
+    """Return twice a, that is a multiplied by 2."""
     return a * 2
